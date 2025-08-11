@@ -1,0 +1,34 @@
+def file_modifier():
+    """Reads a file, modifies content, and writes to a new file with error handling."""
+    try:
+        # Get filename from user
+        filename = input("Enter the filename to read: ")
+        
+        # Read original file
+        with open(filename, 'r') as original_file:
+            content = original_file.read()
+        
+        # Modify content (example: convert to uppercase)
+        modified_content = content.upper()
+        
+        # Write to new file
+        new_filename = f"modified_{filename}"
+        with open(new_filename, 'w') as new_file:
+            new_file.write(modified_content)
+        
+        print(f"Success! Modified file saved as '{new_filename}'")
+    
+    except FileNotFoundError:
+        print(f"Error: The file '{filename}' doesn't exist.")
+    except PermissionError:
+        print(f"Error: You don't have permission to read '{filename}'.")
+    except IsADirectoryError:
+        print(f"Error: '{filename}' is a directory, not a file.")
+    except UnicodeDecodeError:
+        print("Error: Couldn't decode the file (try a text file).")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+
+if __name__ == "__main__":
+    print("=== File Modifier with Error Handling ===")
+    file_modifier()
